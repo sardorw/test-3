@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAMANGAN THEACHER'S SPEECH CULTURE</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f0f4f8;
+        --card: #ffffff;
+        --border: #dde3ed;
+        --accent: #2563eb;
+        --accent-light: #eff6ff;
+        --accent2: #3a7bd5;
+        --green: #16a34a;
+        --green-light: #dcfce7;
+        --red: #dc2626;
+        --red-light: #fee2e2;
+        --text: #111827;
+        --text2: #374151;
+        --text3: #9ca3af;
+        --shadow: 0 4px 24px rgba(37, 99, 235, 0.08);
+        --radius: 18px;
+        --radius-sm: 10px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        background-image:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(37, 99, 235, 0.07) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(22, 163, 74, 0.05) 0%,
+            transparent 50%
+          );
+        color: var(--text);
+        font-family: "Nunito", sans-serif;
+        min-height: 100vh;
+        padding: 32px 16px 64px;
+      }
+      .container {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      /* Progress */
+      .progress-wrap {
+        margin-bottom: 28px;
+      }
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .progress-counter {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text2);
+      }
+      .progress-counter span {
+        color: var(--accent);
+      }
+      .score-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        background: var(--green-light);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 100px;
+      }
+      .score-badge svg {
+        flex-shrink: 0;
+        display: block;
+      }
+      .progress-track {
+        height: 8px;
+        background: var(--border);
+        border-radius: 100px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #60a5fa);
+        border-radius: 100px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 0%;
+      }
+
+      /* Card */
+      .question-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 36px 36px 32px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        animation: popIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.97) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .q-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-light);
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        align-self: center;
+        padding: 8px 18px;
+        border-radius: 100px;
+        margin-bottom: 18px;
+      }
+      .q-tag svg {
+        width: 18px;
+        height: 18px;
+      }
+      .question-text {
+        font-family: "Lora", serif;
+        font-size: clamp(15px, 2.5vw, 18px);
+        font-weight: 600;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 28px;
+      }
+
+      /* Options */
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #fff;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 14px 18px;
+        cursor: pointer;
+        text-align: left;
+        color: var(--text);
+        font-family: "Nunito", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        transition: all 0.18s ease;
+        width: 100%;
+      }
+      .option:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-light);
+        transform: translateX(3px);
+        box-shadow: 0 2px 12px rgba(37, 99, 235, 0.12);
+      }
+      .option:disabled {
+        cursor: default;
+      }
+      .option-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--text3);
+        flex-shrink: 0;
+        transition: all 0.18s ease;
+      }
+      .option:hover:not(:disabled) .option-circle {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .option.correct {
+        border-color: var(--green);
+        background: var(--green-light);
+        transform: translateX(3px);
+      }
+      .option.correct .option-circle {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+      }
+      .option.wrong {
+        border-color: var(--red);
+        background: var(--red-light);
+        color: var(--red);
+      }
+      .option.wrong .option-circle {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .option.reveal-correct {
+        border-color: var(--green);
+        background: var(--green-light);
+      }
+      .option.reveal-correct .option-circle {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+      }
+
+      /* Feedback */
+      .feedback {
+        display: none;
+        margin-top: 18px;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .feedback.show {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: fadeIn 0.2s ease;
+      }
+      .feedback.wrong-fb.show {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .feedback.correct-fb {
+        background: var(--green-light);
+        color: var(--green);
+        border: 1.5px solid #b2e8d0;
+      }
+      .feedback.wrong-fb {
+        background: var(--red-light);
+        color: var(--red);
+        border: 1.5px solid #f0c0c0;
+      }
+      .feedback-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      .btn-next, .btn-restart {
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .stat-icon {
+        width: 22px;
+        height: 22px;
+        margin-bottom: 6px;
+      }
+      .feedback-answer {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text2);
+        margin-top: 4px;
+      }
+
+      /* Buttons */
+      .btn-next {
+        display: none;
+        width: 100%;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: "Nunito", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+        margin-top: 14px;
+      }
+      .btn-next:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      }
+      .btn-next.show {
+        display: flex;
+      }
+
+      /* Score screen */
+      .score-screen {
+        display: none;
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 48px 36px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        text-align: center;
+        animation: popIn 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      .score-screen.show {
+        display: block;
+      }
+      .score-emoji {
+        font-size: 56px;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .score-headline {
+        font-family: "Lora", serif;
+        font-size: clamp(22px, 4vw, 30px);
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .score-sub {
+        font-size: 14px;
+        color: var(--text2);
+        margin-bottom: 32px;
+      }
+      .score-ring-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+      .score-ring {
+        width: 140px;
+        height: 140px;
+        position: relative;
+      }
+      .score-ring svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .score-ring .track {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 10;
+      }
+      .score-ring .fill {
+        fill: none;
+        stroke-width: 10;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .score-ring-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .score-pct {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--text);
+        line-height: 1;
+      }
+      .score-pct-label {
+        font-size: 11px;
+        color: var(--text3);
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .stat-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        padding: 16px 12px;
+        border: 1.5px solid var(--border);
+      }
+      .stat-num {
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .grade-pill {
+        display: inline-block;
+        padding: 8px 24px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 32px;
+      }
+      .btn-restart {
+        display: flex;
+        width: 100%;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: "Nunito", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+      }
+      .btn-restart:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 480px) {
+        .question-card {
+          padding: 24px 20px;
+        }
+        body {
+          padding: 20px 12px 48px;
+        }
+        .stat-num {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <div class="progress-counter">
+            Savol <span id="curNum">1</span> / <span id="totalNum">0</span>
+          </div>
+          <div class="score-badge" id="scoreBadge">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:13px;height:13px">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span id="scoreCount">0</span> to'g'ri
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="quizArea">
+        <div class="question-card" id="questionCard">
+          <div class="q-tag">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+            </svg>
+            <span id="qNum">Savol 01</span>
+          </div>
+          <div class="question-text" id="qText"></div>
+          <div class="options" id="options"></div>
+          <div class="feedback" id="feedback"></div>
+          <button class="btn-next" id="btnNext" onclick="nextQuestion()">
+            <span id="btnNextText">Keyingi savol</span>
+            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="score-screen" id="scoreScreen">
+        <span class="score-emoji" id="scoreEmoji">🎉</span>
+        <div class="score-headline" id="scoreHeadline">Test yakunlandi!</div>
+        <div class="score-sub" id="scoreSub"></div>
+        <div class="score-ring-wrap">
+          <div class="score-ring">
+            <svg viewBox="0 0 100 100">
+              <circle class="track" cx="50" cy="50" r="40" />
+              <circle
+                class="fill"
+                id="ringFill"
+                cx="50"
+                cy="50"
+                r="40"
+                stroke-dasharray="251.2"
+                stroke-dashoffset="251.2"
+              />
+            </svg>
+            <div class="score-ring-text">
+              <div class="score-pct" id="scorePct">0%</div>
+              <div class="score-pct-label">natija</div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--green)">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <div class="stat-num" id="statCorrect" style="color: var(--green)">0</div>
+            <div class="stat-label">To'g'ri</div>
+          </div>
+          <div class="stat-box">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--red)">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <div class="stat-num" id="statWrong" style="color: var(--red)">0</div>
+            <div class="stat-label">Noto'g'ri</div>
+          </div>
+          <div class="stat-box">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--accent2)">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <div class="stat-num" id="statTotal" style="color: var(--accent2)">0</div>
+            <div class="stat-label">Jami</div>
+          </div>
+        </div>
+        <div class="grade-pill" id="gradePill"></div>
+        <br />
+        <button class="btn-restart" onclick="restart()">
+          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          Qaytadan boshlash
+        </button>
+      </div>
+    </div>
+
+    <script>
+            const questions = [
+  {q:"Dualektrizm nima",a:["shevaga oid birlik","til birliklaridan maqsadga muvofiqligini tanlash","adabiy meyorlarga rioya qilib tuzilgan nutq","so'zlovchi yoki yozuvchi tomonidan hosil qilingan matnning tashqi shakliy ko'rinishi"],c:0},
+  {q:"Notiqlik sanatining nechta turi farqlangan",a:["3","4","2","1"],c:0},
+  {q:"Ritorika nima",a:["ritorikaga, notiqlik sanatiga oid so'z","nafislik, go'zallik","meyorli his hayajon","yuksak darajali tug'yonkor his hayajon"],c:0},
+  {q:"Va'z nima",a:["da'vat xitob","xitob","turli mavzularda nutq sozlaydigan marifatli shaxs","dostonlarni ifodali o’qiydigan kishi"],c:0},
+  {q:"Fonasiya nima",a:["to'g'ri nafas olish va nafas chiqarish fazasi","har bir tovush yoki so'zning tug'ri talaffuz qilinishi","ovozning hayajonli ifodalanishi","to'g'ri talaffuz qilish"],c:0},
+  {q:"Diksiya nima",a:["har bir tovush yoki so'zning to'g'ri talaffuz qilinishi ovoz","ovozning hayajonli ifodalanishi","tovushning yorqinligi","tovushning yorqinligi, baland yoqimli"],c:0},
+  {q:"Nahv nima",a:["sintaksis","morfologiya","muomila hatti harakat odobi","tafakkur egasi"],c:0},
+  {q:"Dabirlik nima",a:["kotiblik","o'tkir zehn egasi","yozuv ishlarini olib boruvchi kotib","da'vat xitob"],c:0},
+  {q:"Nutq matni ustida ishlash jarayoni nechta qismdan iborat",a:["5","8","6","10"],c:0},
+  {q:"O'zbek adabiy tili aloqa quroli sifatida nechta shaklga ega",a:["2","6","5","4"],c:0},
+  {q:"Yunonistonda sud jarayonida boshqa birovni manfaatini ko'zlab nutq so'zlovchilar",a:["Sinegorlar","Qissago'ylar","Logograflar","Notiqlar"],c:0},
+  {q:"Logograflar deya ataluvchi shaxslar qanday ishlar bilan shug'ullanishgan",a:["Nutq matnlarini tuzib,yozib berish bolan","Sud jarayonida nutq so'zlash bilan","Adabiy tillar bilan","SHe'riy asarlar yozish bilan"],c:0},
+  {q:"Notiqlik San'ATI qachon va qayerda paydo bo'lgan",a:["5 asrni boshlarida Yunonistonda","5 asrda Rimda","20 asrni boshlarida G'arbda","20 asrda Yunonistonda"],c:0},
+  {q:"Mantiq nima",a:["Nutq,til","Nafosat,nafislik","His,hayajon","Go'zalik,poklik"],c:0},
+  {q:"O'zbek adabiy tilini paydo bo'lishi va shakllanishi nechinchi asrlarga to'g'ri keladi",a:["11-15asrlarga","10-17asrlarga","1-7 asrlarga","12-14asrlarga"],c:0},
+  {q:"Nutqiy etiket nima",a:["Jamoat joylarida ma'lum qoiadalariga amal qilish","Chuqur fikrlash iste'dodiga ega bo'lish","Muomila,hatti-harakat odobi","Yozuv ishlarini Olib borish"],c:0},
+  {q:"Nutqi etiketni birliklari berilgan qatorni toping",a:["kechirim so'rash va tanishish","nutqni to'g'riligi va aniqligi","nutqni ifodaviyligi","ta'sir qilish va jalb etish"],c:0},
+  {q:"Kim narsa mantiqiyligi va tushuncha mantiqiyligini farqlash maqsadga muvofiq deya aytgan",a:["B.N.Golovin","Aristotel","Demosfen","Kvinteryan"],c:0},
+  {q:"Sud notiqligi nima",a:["Yunonistonda eng katta mavqe va e'tiborga, amaliy axamiyatga moliq bo'lgan notiqlik turlaridan biridir","Epidedik","Sukrot","Dialoq muloqot"],c:0},
+  {q:"utq madaniyati asoslari fani nimalarni qayd etib boradi",a:["Til normalarini va uning Tarixiyligini Bazi unsurlarning eskirishi yangi normativ unsurlarning paydo bo'lishi.","Yangilanishni","Nutq madaniyati","Ovozni jarangdor bo'lishi"],c:0},
+  {q:"Uzbek tiliga davlat tili maqomining berilishi qanday imkoniyatlarni yaratdi",a:["Jumxuriyatimizda davlat ishlarining, o'qish o'qitish, ta'lim tarbiya, targ'ibot va tashviqot","O'qish o'qitish","Bepul ta'lim olishni","Ta'lim berish va o'qitish imkoniyatlarni"],c:0},
+  {q:"Tilning ijtimoiy vazifasini bajarilish darajasini belgilovchi omillardan biri nima",a:["Nutq madaniyati","Adabiy til","Uzbek tili","Til madaniyati"],c:0},
+  {q:"Nutqimizda nuxson va kamchiliklarni bartaraf etish uchun kimlar e'tibor berishlari maqsadga muvofiqdir",a:["Barcha soxa vakillari","Ota onalar","Tilshunoslar","O'qtuvchilar"],c:0},
+  {q:"Nutq madaniyati tushunchasi necha xildan iborat",a:["2 xil tor va keng","3 xil tor keng va sof","2 xil sof va keng","2 xil sof va tor"],c:0},
+  {q:"Nutq madaniyati Uzbek tilshunosligining nazariy bilimlariga suyangan xolda qanday nutq tuzish sa'natini o'rgatadi",a:["Tog'ri va Chiroyli","Chiroyli va Tasirli so'zlash","Nuqsonsiz va kamchiliksiz","Jarangdor va Chiroyli so'zlash."],c:0},
+  {q:"O'pkadan kelgan havoning nutq organlariga ta'siri natijasida ularning harakati bilan aniq tovushlar sifatida yuzaga keladigan nutq qanday nutq hisoblanadi",a:["tashqi nutq","ichki nuqt","yozma nutq","og'zaki nutq"],c:0},
+  {q:"_________ fonemalar kishi xotirasidagi obrazlari ruxiy materiali hisoblalandi.",a:["morfema","fonema","komiksis","mutolaa"],c:0},
+  {q:"____ -so'zlovchining o'ziga yoki tinglovchiga qaratilgan nutqidir.",a:["monolog","dialog","urg'u","to'xtam"],c:0},
+  {q:",,So'z juda og'ir narsa bo'ladi.Unga befarq qarasang ma'nosidan bir chimdim yashirib qolishga,hamma rangni namoyon qilmaslikka urinadi.Shunday so'zlar borki, ular kapalakka o'xshab jumladan-jumlaga yengil ko'chib yuraveradi,tayinli xizmat bo'lmaydi'' ushbu gap qaysi adabiyotshunos olimga tegishli",a:["O.Sharofiddinov","A.Oripov","E.Vohidov","O'.Hoshimov"],c:0},
+  {q:"____ O'quvchining yozma nutq orqali asar muallifi,obrazlari bilan muloqotdir.",a:["mutolaa","so'zlashuv","eshitish","monolog"],c:0},
+  {q:"To'xtam nima",a:["Ovozning vaqtincha to'xtashi bo'lib,bu davrda nutq a'zolari to'xtaydi,nutq oqimi uziladi.","so'zlashuvchining o'ziga yoki tinglovchiga qaratilgan nutqi","Ikki yoki undan ortiq kishilarninh o'zaro suhbati","So'zlovchining ruxiy ko'nikmalari."],c:0},
+  {q:"Imo-ishora nima",a:["Nutq jarayonida ixtiyorsiz ravishda namoyon bo'ladigan qo'l va gavda harakatlariga aytiladi.","Ovozning vaqtincha to'xtashi","So'zlovchining o'ziga yoki tinglovchiga qaratilgan nutqi.","So'zlovchining tashqi nutqi"],c:0},
+  {q:"Tashqi monolog nima",a:["So'zlovchining tashqi nutqidir.Unda til imkoniyatlari harakatga keladi.","Inson taassurotlari","So'zlovchining o'ziga yoki tinglovchiga qaratilgan nutqi","Ikki kishi suhbati"],c:0},
+  {q:"Tilning ruxiy hodisaligi nima",a:["Uning ongda shakllanishi","So'zlarning ko'p ma'nolilik darajasi nihoyatda yuqori ekanligi","U qanday holda borliqqa kelgan bo'lsa shundayligicha tinglovchiga havola etilishi","So'zni ohang yordamida tinglovchiga yetkazib berish"],c:0},
+  {q:"Insonning nutqiy ko'rinishi 3turda namoyon bo'ladi ular qaysilar",a:["So'zlash, mutolaa,eshitish","Ko'rish,yozish,eshitish.","So'zlash,kuylash,eshitish.","Ko'rish,o'qish,mutolaa"],c:0},
+  {q:"Muayyan fikrni va unga munosabatni bildirish uchun tilning turli vositalaridan maqsadli tarzda tanlab foydalanish yo’llarini o’rgatuvchi til bo’limidir.",a:["Uslubiyat","stilistika","Nutq madaniyati","Ritorika."],c:0},
+  {q:"Tayoqcha so’zidan olingan degan manoni bildiruvchi so’z.",a:["Stilistika","Ritorika","Uslubiyat","Nutq."],c:0},
+  {q:"Hozirgi o’zbek tilining so’zlashuv uslubi qanday turga ajratiladi",a:["Publitsistik uslub va badiiy uslub","Oddiy so’zlashuv va ilmiy uslub","Adabiy so’zlashuv va oddiy so’zlashuv","Oddiy uslub va ilmiy uslub."],c:0},
+  {q:"Publitsistika so’zi qaysi so’zdan olingan",a:["repottaj","jamiyat","Tabiiy","ijtimoiy"],c:0},
+  {q:"Publitsistik uslub o’zbek adabiy tilining nutq uslublari tizimida asosan nechanchi asr ohiri va boshida paydo bo’la boshlaydi",a:["19- asr ohiri 20- asr boshlari","3-asr ohiri 21- asr boshlari","5-asr ohiri 20 asr boshlari","4- asr ohiri 21- asr boshlari."],c:0},
+  {q:"Mashhur rus olimi..........    so’zining \" Notiqlik bo’yicha qisqacha qo’llanma\" sida notiq bo’lish uchun avvalo tabiiy qobiliyat zarurligini, tabiiy qobiliyat esa ruhiy va jismoniy turlarga bo’linishini aytadi.",a:["M B Lomonosov","A S Pushkin","Yesenin","Tolstoy"],c:0},
+  {q:"Davlat    muassasalarida madaniyat sohalarida, matbuotda, dars o’rgatishda qanday tildan foydalaniladi.",a:["adabiy","rus","sheva","umumxalq tili"],c:0},
+  {q:"Ma’lum bir xalqning so’zlashuv tili qanday ataladi",a:["umumxalq tili","adabiy til","davlat tili","o’zbek tili"],c:0},
+  {q:"Adabiy til umumxalq tilining kimlar tomonidan qayta ishlangan, meyorga solingan, umumxalq yoki umummillat tilining yuqori sayqallashtirilgan",a:["yozuvchilar, shoirlar, ziyolilar","shoirlar va o’qituvchilar","donishmandlar va baxshilar","xalq Og`zaki ijodi va olimlar"],c:0},
+  {q:"Umumxalq tilini kimlar yaratadi",a:["xalq","olimlar","arxeologlar","shoirlar"],c:0},
+  {q:"Adabiy tilning necha xil shakllari mavjud",a:["2","4","3","faqatgina bir xilda"],c:0},
+  {q:"Adabiy tilning shevalardan so’zlar olib boyib borishi nima deb ataladi",a:["ichki manba","tashqi manba","hikoya","roman"],c:0},
+  {q:"Adabiy tilning boshqa tillardan so’z olib rivojlanishi nima deb ataladi",a:["tashqi manba","hikoya","ichki manba","roman"],c:0},
+  {q:"So’zni to’ldiring. \"......... gohida sheva gohida esa lahja atamasi manosida qo’llaniladi.\"",a:["dialect","sheva","ahja","eksika"],c:0},
+  {q:"Kishining umumiy yuksak madaniyatining, fikirlash madaniyatini, tilga nisbatan ongli mexr muxabbatini namoyon qiladigan narsa nima",a:["nutq","odob","xulq atvor","tashqi ko’rinish"],c:0},
+  {q:"Shevalaarning qanday shakllari mavjud",a:["faqatgina og’zaki","og’zaki va yozma","yozma","ko’chirma"],c:0},
+  {q:"Nutq madaniyatining nazariy asoslari qayerda yaratilgan",a:["Gretsiya va Rim","Fransiya","Germanya","Yunoniston va Rimda"],c:0},
+  {q:"Nutqni asosiy vazifasi",a:["muayyan axborotni tinglobchiga yetkazish","so’zni eslash","muloqot qilish","ravon so’zlash"],c:0},
+  {q:"Nutq sanati qachon shakillangan",a:["5","7","13","12"],c:0},
+  {q:"Nutq san’ati qayerda shakillangan",a:["Yunoniston","Yevropa","Rim","AQSH"],c:0},
+  {q:"Nutq san’atini yaxshi biganlarni nima deb atashgan",a:["logograflar","lebomistlar","aristakratlar","tilshunoslar"],c:0},
+  {q:"Nutq madaniyati nima",a:["tildan bemalol maqsadga muvofiq foydalanish","to’g’ri tushuntirish","to’g’ri mulohaza yuritish","so’zlarni ishlatishda axamyatli bo’lish"],c:0},
+  {q:"Qachondan boshlab Aristotelning Ritorikasi yaratilgan",a:["335","600","650","550"],c:0},
+  {q:"Norma nima",a:["qat’iy mayor","chora tadbir","qonun","talab"],c:0},
+  {q:"Yunonistonda qanday tizimlar o’rnatilgan",a:["demokratiya va aristakratiya","quldorlik tuzumi","Respublika","mutloq manarhiya"],c:0},
+  {q:"G’arb olimlari kimlar",a:["Aristotel va Sitseron","Ferdinand","Lorka va Diana","Kamolov"],c:0},
+  {q:"Nutq madaniyati termini tilshunoslikda nech xil hodisani ifoda etadi",a:["3 xil","4xil","5 xil","20 xil"],c:0},
+  {q:"Ozbek adabiy tilining paydo bolishi va shakllanishi nechinchi asrga to'g'ri keladi",a:["XI-XV asr","XII-XIV asr","XIX-X asr","X-V asr"],c:0},
+  {q:"O'zbek adabiy tili aloqa quroli sigatida nechta shaklga ega",a:["2ta","3ta","4ta","5 ta"],c:0},
+  {q:"Adabiy meyor nechta shakli bor",a:["2ta","4ta","5ta","6ta"],c:0},
+  {q:"Nechinchi asrda istemolda bo'lgan Arab va forscha so'zlarga boy chig'atoy adabiy tili lug'atini qayta tiklash ustuvorlik qilgan",a:["XX as","XIX asr","XXI asr","X asr"],c:0},
+  {q:"Nutq nech xil bo'ladi",a:["2xil","4xil","3xil","5xil"],c:0},
+  {q:"Madaniy nutq deb nimaga aytiladi",a:["Adabiy meyorlarga rioya qilib tuzilgan nutq","Shevaga oid birlik","Iboralardan tuzilgan nutq","qonun qoidaga"],c:0},
+  {q:"Adabiy norma deb nimaga aytiladi",a:["Til birliklaridan maqsadga muvofig'ini tanlash","Tildagi so'zlar va iboralar, ifoda usullari","Tildagi rang barang vositalarning nutqda ifodalanishi","Qonun qoidaga rioya qilishga"],c:0},
+  {q:"Adabiy talaffuz meyorlarining buzilishi nima natijasida yuzaga keladi",a:["Shevaning tasiri natijasida","Harflar tushib qolishida","Chetdagi so'zlar qo'shilishida","bilmaslik natijasida"],c:0},
+  {q:"\"Oyina\" gazetasi nechinchi yili chop etilgan",a:["1883 – yili","1885 – yili","1882 – yili","1884 - yili"],c:0},
+  {q:"\"Saroy turkiston\" gazetasi qachon chop etilgan",a:["1883 – yili","1887 - yili","1885 – yili","1884 - yili"],c:0},
+  {q:"So’zlashuv uslubi qanday o’ziga xosliklarga ega",a:["fanetik , leksik , Grammatik","leksik","Grammatik","fanetik"],c:0},
+  {q:"Qaysi uslubda imlo ishoralar ko’p ishlatiladi",a:["so’zlashuv uslub","badiiy uslub","ilmiy uslub","publisistik uslub"],c:0},
+  {q:"Uslub deganda nimalar tushuniladi",a:["barcha javoblar tog'ri","metod","usul","yo’nalish"],c:0},
+  {q:"Nutqning necha xil usuli mavjud",a:["5xil","4xil","3xil","faqat 1xil"],c:0},
+  {q:"Insonlar so’zlashuv va muloqotda qaysi uslubdan foydalanishadi",a:["so’zlashuv","badiiy","ilmiy","rasmiy"],c:0},
+  {q:"Qarorlar,qonunlar va Prezident farmonlari qaysi uslubda yoziladi",a:["rasmiy-idoraviy","publististik","so’zlashuv","ilmiy"],c:0},
+  {q:"Gazeta va jurnallardagi maqolalar qaysi uslubda chop etiladi",a:["publististik","ilmiy","badiiy","rasmi"],c:0},
+  {q:"Puplististik uslub yana qanday nomlanishi mumkin",a:["ommabop","ilmiy","badiiy","rasmiy"],c:0},
+  {q:"Badiiy uslub nimalarda qo’llaniladi",a:["asar,hikoya,roman","qaror,qonun,farmon","o’quv qo’llanma,darslik","gazeta,jurnal,maqola"],c:0},
+  {q:"Darsliklar va o’quv qo’llanmalar qanday uslubda yozilgan bo’ladi",a:["Ilmiy uslubda","Rasmiy uslubda","Badiiy uslubda","So’zlashuv uslubida"],c:0},
+  {q:"\"..........-bu og'zaki nutqning yozuvdagi ko’rinishi\"",a:["yozma nutq","odatiy nutq","ko’chma nutq","og'zaki nutq"],c:0},
+  {q:"Sheva va qisqartirilgan so’zlar ko’p qo’llaniladigan uslub qaysi",a:["So’zlashuv","Badiiy","Rasmiy","Ilmiy"],c:0},
+  {q:"Adabiy til meyorlarining shakllanishiga nimalar turlicha xissa qo’shadi",a:["Shevalar va laxjalar","so’zlar","meyorlar","Shevalar"],c:0},
+  {q:"Og’zaki adabiy normaning rivojlanashiga kimlar katta xissa qo’shadilar",a:["Xalq qiziqchilari,Askiyachilar,Latifachilar","Artistlar,Askiyachilar,Latifachilar","Qiziqchilar,Aktyorlar,Baxshilar","Askiyachi,Latifachilar, o`qituvchilar"],c:0},
+  {q:"\"Meyor bu ijtimoiy jarayonda birga mavjud bo’lgan,bor bo’lgan yangi paydo bo’lgan o’tmishning kam ishlatiladigan unsuri\"-Bu fikr kimga tegishli",a:["S.I Ojegov","Kaykhavus","A.Navoiy","Pushkin"],c:0},
+  {q:"o’zbek tili asoschisi kim",a:["A.Navoiy","Z.M.Bobur","B.Mashrab","A.Qodiriy"],c:0},
+  {q:"Nutq madaniyati fani qaysi til bo’limiga bog’langan bo’ladi",a:["Leksikalogiy","Fonetika","Publisistik","Punktuatsiya"],c:0},
+  {q:"Til siyosati, bu jamiyatlarda,guruhda yoki tizimda rejalashtirilgan til o’zgarishga erishish uchun mo’ljallangan g’oyalar\"Ushbu so’zlar kimlarga tegishli",a:["Kaplan va Baldauf","S.I Ojegov","A.Navoiy","Pushkin"],c:0},
+  {q:"Nutq uslublari nechta",a:["5 ta","6 ta","7 ta","4 ta"],c:0},
+  {q:"Aristotelning ritorikasi qachon yaratiladi",a:["335 yil","336 yil","334 yil","332 yil"],c:0},
+  {q:"Adabiy til me'yorlariga rioya qilib so’zlash nima deb ataladi",a:["Nutq madaniyati","Ritorika","Leksikalogiya","So’zlashuv odobi"],c:0},
+  {q:"Yetuk inson bo’lish uchun qadimda nima shart bo’lgan",a:["Notiqlik sanati","Mol-mulk","Pul","Madaniyat"],c:0},
+  {q:"«Notiq sifatidagi ikkinchi xususiyati hikoyachilik san’atini egallab olganligidir. U har qanday voqelikni sodda, jonli, qiziqarli shaklda hikoya qilishga usta edi». Gap kim to‘g‘risida borayapti",a:["Kvintilian","Lisiy","Siseron","Demosfen"],c:0},
+  {q:"Aristotelning “Ritorika” asari qachon yaratilgan",a:["Eramizdan oldingi 335 yilda","Eramizdan oldingi 353 yilda","Eramizdan oldingi 300 yilda","Eramizdan oldingi 345 yilda"],c:0},
+  {q:"O‘qituvchi nutq madaniyati qaysi fanlar bilan o‘zaro bog‘langan",a:["Uslubshunoslik, leksikologiya,","Adabiyotshunoslik, mantiq, estetika","badiiy adabiyot nazariyasi, tarix","leksikologiya, uslubshunoslik, estetika, mantiq, badiiy adabiyot nazariyasi"],c:0},
+  {q:"O‘qituvchi nutq madaniyatining tekshirish predmeti -",a:["Morfologiya va sintaksisi","leksikologiya","nutqning til qurilishi, adabiy til normalari va nutqning kommunikativ (aloqa uchun kerakli) fazilati","uslubshunoslik"],c:0},
+  {q:"Og'zaki va yozma nutq madaniyatini egallash uchun kishi nimalarga e'tibor berishi lozim",a:["Kishi o'zining kundalik tiliga e'tibor berib, undagi nuqsonlarni seza bilish.","Kishi o'z yozma va og'zaki nutqi ustidan ongli nazorat o'rnata olmog'i lozim.","Nutqiy did, tilning nozik tomonlarini his qilmog'i lozim.","Barchajavoblar to'g'ri."],c:0},
+  {q:"\"Jim qolish\" nima",a:["Gapning davomi borligiga ishora","Jonsiz narsalarni inson kabi harakat qiladigan, fikrlaydigan, so'zlaydigan qilib tasvirlash.","So'z yoki so'zlar guruhining gap oxirida tushirib qoldirilishi jim qolish deyiladi.","*Barchasi to'g'ri"],c:0},
+  {q:"\"Stil\" so'zining ma'nosini belgilang",a:["Uslub","Joziba","Yozish uchun ishlatiladigan uchi o'tkirlashtirilgan tayoqchani bildiradi","Nutq"],c:0},
+  {q:"Qo‘llаngаn til birligini to‘g‘ri yoki nоto‘g‘ri dеyilgаndа, аlbаttа, mа’lum bir o‘lchоv (mеzоn) gа аsоslаnishimiz tаyin. Mаnа shu o‘lchоv tilshunоslikdа nima deyiladi",a:["аdаbiy til mе’yori dеb yuritilаdi.","Badiiy asarlar uslubi","Tashviqot-targ’ibot ishlarni olib borishda qo’llanadigan uslub","Rasmiy-diplomatik nutq."],c:0},
+  {q:"\"O'qituvchi nutq madaniyati\" fanining asosiy tayanchi nima",a:["O'zbek adabiy tilining grammatikasi","Tasviriy ifodalar","Ko'chma ma'noli so'zlar","Omonim, antonim, sinonimlar"],c:0},
+  {q:"Nutqiy faoliyat necha xil ko'rinishga ega",a:["3xil","4 xil","2 xil","5 xil"],c:0},
+  {q:"Nutq necha xil shaklga ega",a:["2xil","3 xil","5 xil","4 xil"],c:0},
+  {q:"So'zlashuv uslubining asosiy belgilari qaysi javobda berilgan",a:["Oddiylik, tantanavorlik","Betakalluflik, ilmiylik","Oddiylik, betakalluflik, hayajonlilik","Badiiylik, jozibadorlik"],c:0},
+  {q:"Rasmiy uslubda qanday matnlar tuziladi",a:["E'lonlar, she'rlar, romanlar.","Qarorlar, idorahujjatlari,.dostonlar","Hujjatlar, ish yuritish qog'ozlari","E'lonlar, qarorlar, qonunlar,"],c:0},
+  {q:"Publitsistik uslubga xos xususiyat",a:["Ilmiylik, soddalik","Tantanavorlik, j o' shqinlik","Mantiqiylik, izchillik","A va V javob to'g'ri"],c:0},
+  {q:"Ilmiy uslubga xos xususiyat",a:["So'z va atamalarni ko'proq qo'llash","Ko'chma ma'noli so'zlarni qo'llash","Eskirgan so'zlarni qo'llash","Neologizmlarni qo'llash"],c:0},
+  {q:"Badiiy uslubga xos xususiyat qaysi javobda berilgan",a:["Tasviriy vositalarni qo'llamaslik","Badiiylik, atamalarni qo'llash","Soddalik, tantanavorlik","Obrazlilik, estetik ta'sir etish vazifasi"],c:0},
+  {q:"O'quv pedagogik vaziyat deganda nima tushuniladi",a:["Darsdan tashqari muloqot","Dars jarayonidagi muloqot","O'quvchilarning o'zaro muloqoti","To' g' ri javob berilmagan"],c:0},
+  {q:"O'qituvchi nutqining sifatlari qaysi javobda to'g'ri ko'rsatilgan",a:["Sofligi, izchilligi","Badiiyligi, shevaga xosligi","To'g'riligi, sofligi, aniqligi, mantiqiyligi","A va C javob to'g'ri"],c:0}
+];
+   
+      console.log(questions.length)
+      function shuffleOptions(q) {
+        const idx = [0, 1, 2, 3];
+        for (let i = 3; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [idx[i], idx[j]] = [idx[j], idx[i]];
+        }
+        return { ...q, a: idx.map((i) => q.a[i]), c: idx.indexOf(q.c) };
+      }
+
+      let shuffled, current, score;
+      const LABELS = ["A", "B", "C", "D"];
+
+      function init() {
+        shuffled = questions.map(shuffleOptions);
+        current = 0;
+        score = 0;
+        document.getElementById("quizArea").style.display = "block";
+        document.getElementById("scoreScreen").className = "score-screen";
+        render();
+      }
+
+      function render() {
+        const q = shuffled[current],
+          total = shuffled.length;
+        document.getElementById("curNum").textContent = current + 1;
+        document.getElementById("totalNum").textContent = total;
+        document.getElementById("scoreCount").textContent = score;
+        document.getElementById("progressFill").style.width =
+          `${(current / total) * 100}%`;
+        document.getElementById("qNum").textContent =
+          `Savol ${String(current + 1).padStart(2, "0")}`;
+        document.getElementById("qText").textContent = q.q;
+        const fb = document.getElementById("feedback");
+        fb.className = "feedback";
+        fb.innerHTML = "";
+        const btn = document.getElementById("btnNext");
+        btn.className = "btn-next";
+        document.getElementById("btnNextText").textContent =
+          current < total - 1 ? "Keyingi savol" : "Natijani ko'rish";
+        const opts = document.getElementById("options");
+        opts.innerHTML = "";
+        q.a.forEach((ans, i) => {
+          const b = document.createElement("button");
+          b.className = "option";
+          b.innerHTML = `<span class="option-circle">${LABELS[i]}</span><span>${ans}</span>`;
+          b.addEventListener("click", () => pick(i));
+          opts.appendChild(b);
+        });
+        const card = document.getElementById("questionCard");
+        card.style.animation = "none";
+        card.offsetHeight;
+        card.style.animation = "popIn 0.3s cubic-bezier(.34,1.4,.64,1)";
+      }
+
+      function pick(chosen) {
+        const q = shuffled[current];
+        const btns = document.querySelectorAll(".option");
+        btns.forEach((b) => (b.disabled = true));
+        const fb = document.getElementById("feedback");
+        if (chosen === q.c) {
+          score++;
+          btns[chosen].classList.add("correct");
+          fb.className = "feedback correct-fb show";
+          fb.innerHTML = `<svg class="feedback-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>To'g'ri javob!</span>`;
+          document.getElementById("scoreCount").textContent = score;
+        } else {
+          btns[chosen].classList.add("wrong");
+          btns[q.c].classList.add("reveal-correct");
+          fb.className = "feedback wrong-fb show";
+          fb.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><svg class="feedback-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>Noto'g'ri</span></div><span class="feedback-answer">To'g'ri javob: ${LABELS[q.c]}) ${q.a[q.c]}</span>`;
+        }
+        document.getElementById("btnNext").className = "btn-next show";
+      }
+
+      function nextQuestion() {
+        current++;
+        if (current < shuffled.length) render();
+        else showScore();
+      }
+
+      function showScore() {
+        document.getElementById("quizArea").style.display = "none";
+        document.getElementById("progressFill").style.width = "100%";
+        const total = shuffled.length,
+          pct = Math.round((score / total) * 100);
+        document.getElementById("statCorrect").textContent = score;
+        document.getElementById("statWrong").textContent = total - score;
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("scorePct").textContent = pct + "%";
+        const ring = document.getElementById("ringFill");
+        const color =
+          pct >= 90
+            ? "var(--green)"
+            : pct >= 75
+              ? "var(--accent2)"
+              : pct >= 55
+                ? "#3b82f6"
+                : "var(--red)";
+        ring.style.stroke = color;
+        setTimeout(() => {
+          ring.style.strokeDashoffset = 251.2 - (pct / 100) * 251.2;
+        }, 100);
+        let emoji, headline, grade, gc;
+        if (pct >= 90) {
+          emoji = "🏆";
+          headline = "Ajoyib natija!";
+          grade = "A'LO";
+          gc = "var(--green)";
+        } else if (pct >= 75) {
+          emoji = "🎉";
+          headline = "Yaxshi bajardingiz!";
+          grade = "YAXSHI";
+          gc = "var(--accent2)";
+        } else if (pct >= 55) {
+          emoji = "👍";
+          headline = "Qoniqarli natija";
+          grade = "QONIQARLI";
+          gc = "#3b82f6";
+        } else {
+          emoji = "📚";
+          headline = "Ko'proq o'qish kerak";
+          grade = "QAYTA ISHLANG";
+          gc = "var(--red)";
+        }
+        document.getElementById("scoreEmoji").textContent = emoji;
+        document.getElementById("scoreHeadline").textContent = headline;
+        document.getElementById("scoreSub").textContent =
+          `${score} ta to'g'ri, ${total - score} ta noto'g'ri javob`;
+        const gp = document.getElementById("gradePill");
+        gp.textContent = grade;
+        gp.style.background = gc + "22";
+        gp.style.color = gc;
+        gp.style.border = `2px solid ${gc}`;
+        document.getElementById("scoreScreen").className = "score-screen show";
+      }
+
+      function restart() {
+        init();
+      }
+      init();
+    </script>
+  </body>
+</html>
